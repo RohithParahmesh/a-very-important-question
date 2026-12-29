@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A very important question</title>
+<meta name="claude:search" content="A playful single-page site that asks someone out on a date. It has a strawberry and lemon picnic illustration, six joke reasons on a card deck, a question with a No button that keeps escaping, and a celebration with a ticket and a copyable reply.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A very important question">
+<meta property="og:description" content="It will only take a minute.">
+<meta name="theme-color" content="#e5383b">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tomato: #e5383b;
+    --blush: #ffd9d6;
+    --cream: #fffaf5;
+    --berry: #4a0d1f;
+    --yellow: #ffc93c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--cream);
+    color: var(--berry);
+    font-family: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color-scheme: light;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: "Chango", "Trebuchet MS", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  p { margin: 0; }
+  svg { display: block; }
+  button, input, textarea { font: inherit; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .hero :focus-visible, .yay :focus-visible { outline-color: var(--cream); }
+  h1:focus-visible, h2:focus-visible, h3:focus-visible {
+    outline: 3px dashed currentColor;
+    outline-offset: 9px;
+    border-radius: 4px;
+  }
+
+  .wrap { width: 100%; max-width: 620px; margin: 0 auto; }
+  section { padding: 56px 20px; scroll-margin-top: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--berry);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color .18s ease, transform .18s ease;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn:disabled { opacity: .4; cursor: default; transform: none; }
+  .btn-accent { background: var(--yellow); color: var(--berry); box-shadow: 0 6px 0 rgba(74, 13, 31, .18); }
+  .btn-light { background: var(--cream); color: var(--berry); box-shadow: 0 7px 0 rgba(74, 13, 31, .22); font-size: 19px; }
+  .btn-ghost { background: transparent; color: var(--berry); box-shadow: inset 0 0 0 2px currentColor; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    background: var(--tomato);
+    color: var(--cream);
+    padding: 28px 20px 32px;
+  }
+  .hero-grid {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+  }
+  .hero-copy {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+    max-width: 520px;
+  }
+  .greeting { font-size: 20px; font-weight: 800; }
+  .hero h1 { font-size: clamp(32px, 9.4vw, 52px); }
+  .lede {
+    max-width: 34ch;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .hero-copy .btn { margin-top: 6px; }
+  .hero-art { width: 100%; display: flex; justify-content: center; }
+  .hero-art svg {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+  }
+  @media (max-width: 819px) {
+    .hero-art { width: calc(100% + 40px); margin-inline: -20px; }
+  }
+  @media (min-width: 820px) {
+    .hero-grid { max-width: 760px; }
+    .hero-art svg { max-width: 560px; }
+  }
+
+  @media (max-height: 700px) {
+    .hero { padding-block: 20px; }
+    .hero-grid { gap: 14px; }
+    .hero h1 { font-size: clamp(30px, 8.6vw, 44px); }
+    .hero-copy { gap: 10px; }
+  }
+
+  /* Critters */
+  .critter { cursor: pointer; }
+  .critter .bob {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bob 4.2s ease-in-out infinite;
+  }
+  .critter[data-critter="lemon"] .bob { animation-delay: -1.9s; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .critter .rig {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .critter.is-hopping .rig { animation: hop .62s cubic-bezier(.3, .8, .4, 1); }
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1, 1); }
+    18% { transform: translateY(3px) scale(1.08, .9); }
+    46% { transform: translateY(-26px) scale(.94, 1.07); }
+    70% { transform: translateY(0) scale(1.09, .9); }
+    86% { transform: translateY(-4px) scale(.98, 1.02); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+  .critter .blush { opacity: 0; transition: opacity .35s ease; }
+  .critter.is-shy .blush { opacity: 1; }
+  .critter .halo { opacity: 0; pointer-events: none; }
+  .critter:focus-visible { outline: none; }
+  .critter:focus-visible .halo { opacity: 1; }
+
+  /* Reasons */
+  .reasons { background: var(--blush); color: var(--berry); }
+  .reasons h2 { max-width: 18ch; font-size: clamp(32px, 8.6vw, 46px); }
+  .deck { margin-top: 26px; display: grid; gap: 16px; justify-items: start; }
+  .count {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--berry);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .card {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 352px;
+    padding: 28px 20px 32px;
+    border-radius: 26px;
+    background: var(--cream);
+    color: var(--berry);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    box-shadow: 0 10px 0 rgba(74, 13, 31, .13);
+  }
+  .card::before,
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--cream);
+    box-shadow: 0 8px 0 rgba(74, 13, 31, .1);
+    transform: rotate(-2.2deg) translateY(7px);
+  }
+  .card::after { transform: rotate(1.8deg) translateY(12px); }
+  .card.is-dealt { animation: deal .34s ease both; }
+  @keyframes deal {
+    from { opacity: 0; transform: translateY(12px) rotate(-.7deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  .card-art svg { width: 104px; height: 104px; }
+  @media (min-width: 560px) {
+    .card { padding-block: 34px; }
+    .card-art svg { width: 128px; height: 128px; }
+  }
+  .card-title { font-size: clamp(32px, 7vw, 34px); }
+  .card-text { max-width: 34ch; font-size: 17px; line-height: 1.45; }
+  .deck-nav { display: flex; flex-wrap: wrap; gap: 12px; }
+  .deck-nav .btn { min-width: 118px; }
+  .gay-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .btn-gay { background: var(--tomato); color: #fff; box-shadow: 0 6px 0 rgba(74, 13, 31, .18); font-size: 19px; }
+  .gay-note { font-size: 16px; font-weight: 700; }
+  @media (hover: none) { .hint { display: none; } }
+  .hint { font-size: 15px; font-weight: 700; opacity: .8; }
+
+  /* Question */
+  .ask { background: var(--cream); color: var(--berry); }
+  .ask h2 { max-width: 20ch; font-size: clamp(32px, 8.6vw, 44px); }
+  .ask-label { font-size: 18px; font-weight: 800; }
+  .play {
+    position: relative;
+    margin-top: 24px;
+    min-height: 340px;
+    border-radius: 26px;
+    background: var(--blush);
+  }
+  .play-top {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    padding: 30px 16px 0;
+  }
+  .btn-yes {
+    background: var(--tomato);
+    color: var(--cream);
+    font-size: 21px;
+    padding: 16px 44px;
+    box-shadow: 0 6px 0 rgba(74, 13, 31, .2);
+    transform-origin: 50% 50%;
+  }
+  .btn-no {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    min-width: 108px;
+    padding: 10px 20px;
+    background: var(--cream);
+    color: var(--berry);
+    box-shadow: inset 0 0 0 2px var(--berry);
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .escapes {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .answered { margin-top: 18px; font-size: 19px; font-weight: 800; }
+
+  /* Celebration */
+  .yay { background: var(--berry); color: var(--cream); padding-bottom: 72px; }
+  .yay h2 { font-size: clamp(32px, 9vw, 52px); }
+  .yay-sub { margin-top: 12px; font-size: 18px; font-weight: 700; color: var(--blush); }
+  .yay-art { width: 100%; max-width: 400px; margin: 18px auto 0; }
+  .ticket {
+    position: relative;
+    margin-top: 28px;
+    padding: 24px 26px 28px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--berry);
+  }
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--berry);
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -11px; }
+  .ticket::after { right: -11px; }
+  .ticket-kicker {
+    display: inline-block;
+    padding-bottom: 2px;
+    border-bottom: 4px solid var(--yellow);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .ticket-idea {
+    margin-top: 10px;
+    font-family: "Chango", "Trebuchet MS", Georgia, serif;
+    font-size: 26px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+  .ticket-dash { margin: 16px 0; border-top: 2px dashed rgba(74, 13, 31, .35); }
+  .ticket-plan { font-size: 18px; font-weight: 700; }
+  .stamp {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 14px;
+    border: 4px solid var(--tomato);
+    border-radius: 10px;
+    color: #c01f2b;
+    font-family: "Chango", "Trebuchet MS", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.1;
+    transform: rotate(-5deg);
+  }
+  .copy-note { margin-top: 12px; font-size: 16px; font-weight: 700; color: var(--blush); }
+  .yay .btn-accent { margin-top: 18px; }
+  .fallback { margin-top: 14px; display: grid; gap: 8px; }
+  .fallback p { font-size: 15px; font-weight: 700; color: var(--blush); }
+  .fallback textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: 12px;
+    border: 2px solid var(--blush);
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--berry);
+    font-size: 16px;
+    line-height: 1.4;
+    resize: vertical;
+  }
+  .yay .restart { display: flex; color: var(--cream); margin-top: 30px; font-size: 16px; padding: 10px 20px; }
+  .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="greeting" id="greeting">Hey you</p>
+      <h1 id="heroTitle" tabindex="-1">I have a very important question</h1>
+      <p class="lede">No pressure. Just a strawberry, a lemon, and one small question.</p>
+      <button class="btn btn-light" id="heroCta" type="button">Okay, what is it?</button>
+    </div>
+    <div class="hero-art">
+      <p class="sr-only">A strawberry and a lemon sit on a picnic blanket under a big setting sun. Tap either one and it hops.</p>
+      <svg class="scene" viewBox="0 0 400 340">
+        <defs>
+          <pattern id="gingham" width="28" height="28" patternUnits="userSpaceOnUse">
+            <rect width="28" height="28" fill="#fffaf5"/>
+            <rect y="7" width="28" height="14" fill="#e5383b" opacity="0.18"/>
+            <rect x="7" width="14" height="28" fill="#e5383b" opacity="0.18"/>
+          </pattern>
+          <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="0.04" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="0.96" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="edgeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="340">
+            <rect width="400" height="340" fill="url(#edgeFade)"/>
+          </mask>
+        </defs>
+
+        <circle cx="200" cy="118" r="84" fill="#ffc93c"/>
+        <circle cx="200" cy="118" r="101" fill="none" stroke="#fffaf5" stroke-width="3" opacity="0.28"/>
+
+        <path d="M78 74q7-7 14 0M92 74q7-7 14 0" stroke="#fffaf5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+        <path d="M296 56q7-7 14 0M310 56q7-7 14 0" stroke="#fffaf5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+        <g mask="url(#edgeMask)">
+          <path d="M-20 360C2 300 22 262 54 238C90 204 124 182 168 180C208 178 232 202 264 206C300 210 326 184 360 188C392 192 410 250 420 320L420 360Z" fill="#ffd9d6"/>
+          <ellipse cx="200" cy="316" rx="176" ry="18" fill="#4a0d1f" opacity="0.12"/>
+          <path d="M62 258C140 246 260 246 338 258l16 54c-92 12-216 12-308 0z" fill="url(#gingham)" stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <ellipse cx="146" cy="302" rx="42" ry="8" fill="#4a0d1f" opacity="0.16"/>
+        <ellipse cx="262" cy="302" rx="40" ry="8" fill="#4a0d1f" opacity="0.16"/>
+
+        <g class="critter" data-critter="strawberry" role="button" tabindex="0" aria-label="Strawberry, tap to make it hop">
+          <ellipse class="halo" cx="146" cy="240" rx="66" ry="80" fill="none" stroke="#4a0d1f" stroke-width="7" stroke-dasharray="7 7"/>
+          <ellipse class="halo" cx="146" cy="240" rx="66" ry="80" fill="none" stroke="#fffaf5" stroke-width="3" stroke-dasharray="7 7"/>
+          <rect x="84" y="166" width="124" height="146" fill="none" pointer-events="all"/>
+          <g class="bob">
+            <g class="rig">
+              <path d="M132 274L128 294M160 274L164 294" stroke="#4a0d1f" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="125" cy="299" rx="11" ry="7" fill="#4a0d1f"/>
+              <ellipse cx="167" cy="299" rx="11" ry="7" fill="#4a0d1f"/>
+              <path d="M104 230q-12 10-10 24M188 230q12 10 10 24" stroke="#4a0d1f" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M146 186c-24 0-44 18-44 42 0 30 24 50 44 61 20-11 44-31 44-61 0-24-20-42-44-42z" fill="#e5383b" stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round"/>
+              <g fill="#fffaf5">
+                <ellipse cx="124" cy="212" rx="2.4" ry="3.6"/>
+                <ellipse cx="146" cy="204" rx="2.4" ry="3.6"/>
+                <ellipse cx="168" cy="212" rx="2.4" ry="3.6"/>
+                <ellipse cx="132" cy="266" rx="2.4" ry="3.6"/>
+                <ellipse cx="160" cy="266" rx="2.4" ry="3.6"/>
+              </g>
+              <path d="M146 190c-6-14-20-20-30-18 2 12 12 20 24 22z" fill="#4a0d1f"/>
+              <path d="M146 190c6-14 20-20 30-18-2 12-12 20-24 22z" fill="#4a0d1f"/>
+              <path d="M146 190c0-12 4-20 10-24 4 10 2 20-6 26z" fill="#4a0d1f"/>
+              <ellipse class="blush" cx="118" cy="246" rx="9" ry="5.5" fill="#ffd9d6"/>
+              <ellipse class="blush" cx="174" cy="246" rx="9" ry="5.5" fill="#ffd9d6"/>
+              <circle cx="132" cy="236" r="5" fill="#4a0d1f"/>
+              <circle cx="160" cy="236" r="5" fill="#4a0d1f"/>
+              <path d="M138 248q8 8 16 0" stroke="#4a0d1f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <g class="critter" data-critter="lemon" role="button" tabindex="0" aria-label="Lemon, tap to make it hop">
+          <ellipse class="halo" cx="262" cy="240" rx="64" ry="80" fill="none" stroke="#4a0d1f" stroke-width="7" stroke-dasharray="7 7"/>
+          <ellipse class="halo" cx="262" cy="240" rx="64" ry="80" fill="none" stroke="#fffaf5" stroke-width="3" stroke-dasharray="7 7"/>
+          <rect x="200" y="176" width="124" height="136" fill="none" pointer-events="all"/>
+          <g class="bob">
+            <g class="rig">
+              <path d="M252 272L250 292M272 272L275 292" stroke="#4a0d1f" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="247" cy="298" rx="11" ry="7" fill="#4a0d1f"/>
+              <ellipse cx="278" cy="298" rx="11" ry="7" fill="#4a0d1f"/>
+              <path d="M228 240q-12 8-12 22M296 240q12 8 12 22" stroke="#4a0d1f" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M253 202c0-7 4-12 9-12s9 5 9 12z" fill="#ffc93c" stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M262 200c-20 0-36 16-36 40 0 24 16 40 36 40s36-16 36-40c0-24-16-40-36-40z" fill="#ffc93c" stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round"/>
+              <ellipse class="blush" cx="238" cy="246" rx="9" ry="5.5" fill="#ffd9d6"/>
+              <ellipse class="blush" cx="286" cy="246" rx="9" ry="5.5" fill="#ffd9d6"/>
+              <circle cx="249" cy="236" r="5" fill="#4a0d1f"/>
+              <circle cx="275" cy="236" r="5" fill="#4a0d1f"/>
+              <path d="M253 250q9 9 18 0" stroke="#4a0d1f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="reasons" id="reasons" aria-labelledby="reasonsTitle">
+  <div class="wrap">
+    <h2 id="reasonsTitle" tabindex="-1">Why you should go on a date with me</h2>
+    <div class="deck">
+      <p class="count" id="cardCount">1 of 6</p>
+      <article class="card" id="card" aria-live="polite">
+        <div class="card-art" id="cardArt"></div>
+        <h3 class="card-title" id="cardTitle"></h3>
+        <p class="card-text" id="cardText"></p>
+      </article>
+      <div class="gay-row">
+        <button class="btn btn-gay" id="gayBtn" type="button">"That's so gay"</button>
+        <p class="gay-note" id="gayNote" role="status"></p>
+      </div>
+      <div class="deck-nav">
+        <button class="btn btn-ghost" id="backBtn" type="button">Back</button>
+        <button class="btn btn-accent" id="nextBtn" type="button">Next</button>
+      </div>
+      <p class="hint">The arrow keys work too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask" aria-labelledby="askTitle">
+  <div class="wrap">
+    <h2 id="askTitle" tabindex="-1">So, will you go on a date with me?</h2>
+    <div class="play" id="play">
+      <div class="play-top" id="playTop">
+        <p class="ask-label">Do you accept?</p>
+        <button class="btn btn-yes" id="yesBtn" type="button">Yes</button>
+      </div>
+      <button class="btn btn-no" id="noBtn" type="button">No</button>
+    </div>
+    <p class="escapes" id="escapes" role="status" aria-live="polite">The No button has not escaped yet.</p>
+    <p class="answered" id="answered" hidden>You said yes!</p>
+  </div>
+</section>
+
+<section class="yay" id="yay" aria-labelledby="yayTitle" hidden>
+  <div class="wrap">
+    <h2 id="yayTitle" tabindex="-1">Best answer ever</h2>
+    <p class="yay-sub" id="yaySub"></p>
+
+    <div class="yay-art">
+      <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+        <circle cx="160" cy="112" r="104" fill="#ffc93c"/>
+        <path d="M0 186q160-26 320 0v34H0z" fill="#ffd9d6"/>
+
+        <g stroke="#4a0d1f" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="M102 172L100 182M122 172L124 182" stroke-width="6"/>
+          <ellipse cx="98" cy="186" rx="9" ry="6" fill="#4a0d1f" stroke="none"/>
+          <ellipse cx="126" cy="186" rx="9" ry="6" fill="#4a0d1f" stroke="none"/>
+        </g>
+
+        <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M112 96c-20 0-36 15-36 34 0 24 18 39 36 49 18-10 36-25 36-49 0-19-16-34-36-34z" fill="#e5383b"/>
+          <path d="M112 100c-4-10-14-15-22-13 2 9 8 14 17 16z" fill="#4a0d1f"/>
+          <path d="M112 100c4-10 14-15 22-13-2 9-8 14-17 16z" fill="#4a0d1f"/>
+          <ellipse cx="100" cy="114" rx="2" ry="3" fill="#fffaf5" stroke="none"/>
+          <ellipse cx="112" cy="110" rx="2" ry="3" fill="#fffaf5" stroke="none"/>
+          <ellipse cx="124" cy="114" rx="2" ry="3" fill="#fffaf5" stroke="none"/>
+          <ellipse cx="96" cy="134" rx="7" ry="4.5" fill="#ffd9d6" stroke="none"/>
+          <ellipse cx="128" cy="134" rx="7" ry="4.5" fill="#ffd9d6" stroke="none"/>
+          <path d="M92 124q6-7 12 0M120 124q6-7 12 0" stroke-width="3.5"/>
+          <path d="M102 136q10 9 20 0" stroke-width="3.5"/>
+        </g>
+
+        <g stroke="#4a0d1f" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="M200 158L197 178M216 158L219 178" stroke-width="6"/>
+          <ellipse cx="193" cy="183" rx="9" ry="6" fill="#4a0d1f" stroke="none"/>
+          <ellipse cx="223" cy="183" rx="9" ry="6" fill="#4a0d1f" stroke="none"/>
+        </g>
+
+        <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M201 104c0-5 3-9 7-9s7 4 7 9z" fill="#ffc93c"/>
+          <path d="M208 102c-13 0-24 14-24 31 0 20 11 31 24 31s24-11 24-31c0-17-11-31-24-31z" fill="#ffc93c"/>
+          <ellipse cx="191" cy="136" rx="6.5" ry="4.5" fill="#ffd9d6" stroke="none"/>
+          <ellipse cx="225" cy="136" rx="6.5" ry="4.5" fill="#ffd9d6" stroke="none"/>
+          <path d="M189 126q6-7 12 0M215 126q6-7 12 0" stroke-width="3.5"/>
+          <path d="M199 138q9 9 18 0" stroke-width="3.5"/>
+        </g>
+
+        <g stroke="#4a0d1f" stroke-width="6" stroke-linecap="round" fill="none">
+          <path d="M78 140q-10 8-12 18"/>
+          <path d="M146 138q10 6 14 14"/>
+          <path d="M184 148q-10 2-24 6"/>
+          <path d="M232 142q12 8 12 18"/>
+        </g>
+
+        <circle cx="160" cy="152" r="7" fill="#ffd9d6" stroke="#4a0d1f" stroke-width="3"/>
+        <path d="M160 72c-7-9-20-6-20 3 0 8 12 13 20 21 8-8 20-13 20-21 0-9-13-12-20-3z" fill="#e5383b" stroke="#4a0d1f" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="ticket">
+      <p class="ticket-kicker">Admit one</p>
+      <p class="ticket-idea" id="ticketIdea">A date with me</p>
+      <div class="ticket-dash" aria-hidden="true"></div>
+      <p class="ticket-plan">The plan is a surprise.</p>
+      <p class="stamp">Officially so gay</p>
+    </div>
+
+    <p class="copy-note">Copy this and send it to me so I know you said yes.</p>
+    <button class="btn btn-accent" id="copyBtn" type="button">Copy my reply</button>
+
+    <div class="fallback" id="fallback" hidden>
+      <p id="fallbackNote">Copying is blocked here. Select this message and copy it yourself:</p>
+      <label class="sr-only" for="copyText">Your reply message</label>
+      <textarea id="copyText" rows="3" readonly></textarea>
+    </div>
+
+    <button class="btn btn-ghost restart" id="restartBtn" type="button">Start again</button>
+  </div>
+</section>
+
+<canvas class="confetti" id="confetti" hidden aria-hidden="true"></canvas>
+
+<div class="art-bank" id="artBank" hidden aria-hidden="true">
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="44" y="18" width="12" height="34" rx="5" fill="#ffc93c" transform="rotate(-8 50 35)"/>
+      <rect x="60" y="12" width="12" height="40" rx="5" fill="#ffc93c" transform="rotate(3 66 32)"/>
+      <rect x="76" y="20" width="12" height="32" rx="5" fill="#ffc93c" transform="rotate(12 82 36)"/>
+      <path d="M36 44h48l-7 54a8 8 0 0 1-8 7H51a8 8 0 0 1-8-7z" fill="#e5383b"/>
+      <path d="M44 62h32" stroke="#fffaf5" stroke-width="5"/>
+      <path d="M60 82c-4-5-11-3-11 2 0 4 7 7 11 11 4-4 11-7 11-11 0-5-7-7-11-2z" fill="#ffc93c" stroke-width="3"/>
+    </g>
+  </svg>
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="60" cy="64" r="34" fill="#ffd9d6"/>
+      <path d="M44 56q7-7 14 0M62 56q7-7 14 0" fill="none"/>
+      <path d="M44 72q16 18 32 0z" fill="#e5383b"/>
+      <path d="M16 48q-6 10 0 20M104 48q6 10 0 20" fill="none"/>
+      <path d="M52 20v-6M68 20v-6" fill="none"/>
+    </g>
+  </svg>
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M40 66h34l-5 32a6 6 0 0 1-6 5H51a6 6 0 0 1-6-5z" fill="#e5383b"/>
+      <path d="M36 66c0-12 10-20 21-20s21 8 21 20" fill="#ffd9d6"/>
+      <circle cx="57" cy="34" r="7" fill="#ffc93c"/>
+      <circle cx="86" cy="34" r="16" fill="none" stroke-width="5"/>
+      <path d="M97 47l14 14" stroke-width="7"/>
+    </g>
+  </svg>
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="60" cy="102" rx="40" ry="6" fill="#ffd9d6" stroke="none"/>
+      <path d="M42 24h20v38h20a12 12 0 0 1 12 12v10H42z" fill="#ffd9d6"/>
+      <path d="M14 46h14M10 60h16M16 74h12" stroke="#e5383b" stroke-width="6" fill="none"/>
+      <path d="M52 44h4M52 58h4" stroke-width="3"/>
+    </g>
+  </svg>
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="60" cy="100" rx="44" ry="6" fill="#ffd9d6" stroke="none"/>
+      <ellipse cx="66" cy="72" rx="26" ry="19" fill="#ffc93c"/>
+      <path d="M88 60q14 2 12 16" fill="none" stroke-width="5"/>
+      <path d="M54 88v8M78 88v8" stroke-width="5"/>
+      <circle cx="38" cy="52" r="20" fill="#ffc93c"/>
+      <path d="M24 36q-8-2-10 8-2 12 8 16z" fill="#e5383b"/>
+      <circle cx="32" cy="58" r="7" fill="#fffaf5" stroke-width="3"/>
+      <circle cx="29" cy="57" r="2.4" fill="#4a0d1f" stroke="none"/>
+      <circle cx="44" cy="46" r="3" fill="#4a0d1f" stroke="none"/>
+      <path d="M92 26c-5-7-16-4-16 3 0 6 9 10 16 16 7-6 16-10 16-16 0-7-11-10-16-3z" fill="#e5383b" stroke-width="3"/>
+    </g>
+  </svg>
+  <svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g stroke="#4a0d1f" stroke-width="5" stroke-linecap="round">
+      <path d="M14 44h12M10 58h14M16 72h10" stroke="#ffc93c"/>
+      <g transform="rotate(-8 60 60)">
+        <rect x="34" y="34" width="56" height="30" rx="15" fill="#e5383b" stroke-width="4"/>
+        <rect x="46" y="45" width="32" height="7" rx="3.5" fill="#fffaf5" stroke="none"/>
+      </g>
+      <path d="M50 68l-8 16M68 68l10 14" stroke-width="5"/>
+      <ellipse cx="40" cy="88" rx="8" ry="5" fill="#4a0d1f" stroke="none"/>
+      <ellipse cx="81" cy="86" rx="8" ry="5" fill="#4a0d1f" stroke="none"/>
+    </g>
+  </svg>
+</div>
+
+<script>
+(() => {
+  /* Edit these: her name, your name, and the reasons. */
+  const CONFIG = {
+    herName: "Janani",
+    myName: "Rohith",
+    reasons: [
+      { title: "I will share my fries", text: "Not all of them. But more than I have ever shared with anyone, and that is legally romance." },
+      { title: "I laugh at my own jokes", text: "So you don't have to. Zero effort required on your end." },
+      { title: "I'm an excellent snack scout", text: "I will find the good dessert. I will order two. We will both pretend one is for sharing." },
+      { title: "I walk at any speed", text: "Stroll, saunter, urgent march towards tacos. Fully adjustable." },
+      { title: "I'll wave at every dog", text: "And I'll report back to you with a name I made up for each one." },
+      { title: "I made you an entire website", text: "Yes, I know. That's so gay. Keep scrolling." }
+    ]
+  };
+
+  const NO_LABELS = ["No", "Nice try", "Missed me", "Too slow", "Still no?", "I do cardio", "Wrong button", "Try the red one"];
+  const GAY_NOTES = ["Fair.", "I regret nothing.", "It gets worse.", "And yet, you're smiling.", "Thank you, I tried."];
+  const state = { card: 0, escapes: 0, accepted: false, gay: 0 };
+  window.claude?.hot?.snapshot?.(() => state);
+
+  const $ = (id) => document.getElementById(id);
+  const reasons = Array.isArray(CONFIG.reasons) && CONFIG.reasons.length
+    ? CONFIG.reasons
+    : [{ title: "I like you", text: "That is the whole reason, honestly." }];
+
+  const heroTitle = $("heroTitle");
+  const greeting = $("greeting");
+  const heroCta = $("heroCta");
+  const reasonsSection = $("reasons");
+  const reasonsTitle = $("reasonsTitle");
+  const artBank = $("artBank");
+  const card = $("card");
+  const cardArt = $("cardArt");
+  const cardTitle = $("cardTitle");
+  const cardText = $("cardText");
+  const cardCount = $("cardCount");
+  const backBtn = $("backBtn");
+  const nextBtn = $("nextBtn");
+  const askSection = $("ask");
+  const askTitle = $("askTitle");
+  const play = $("play");
+  const playTop = $("playTop");
+  const yesBtn = $("yesBtn");
+  const noBtn = $("noBtn");
+  const escapesEl = $("escapes");
+  const answeredEl = $("answered");
+  const yaySection = $("yay");
+  const yayTitle = $("yayTitle");
+  const yaySub = $("yaySub");
+  const gayBtn = $("gayBtn");
+  const gayNote = $("gayNote");
+  const ticketIdea = $("ticketIdea");
+  const copyBtn = $("copyBtn");
+  const fallback = $("fallback");
+  const fallbackNote = $("fallbackNote");
+  const copyText = $("copyText");
+  const restartBtn = $("restartBtn");
+  const confetti = $("confetti");
+  const ctx = confetti.getContext("2d");
+
+  const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionBehavior = () => (reducedQuery.matches ? "auto" : "smooth");
+
+  let yesScale = 1;
+  let lastNo = null;
+  let copyTimer = 0;
+  let confettiFrame = 0;
+  let pieces = [];
+  let resizeFrame = 0;
+
+  function goTo(section, heading) {
+    if (heading) heading.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: motionBehavior(), block: "start" });
+  }
+
+  function syncNames() {
+    const her = String(CONFIG.herName || "").trim();
+    const me = String(CONFIG.myName || "").trim();
+    greeting.textContent = her ? `Hey ${her}` : "Hey you";
+    yaySub.textContent = her ? `${her}, you have excellent taste.` : "You have excellent taste.";
+    ticketIdea.textContent = me ? `A date with ${me}` : "A date with me";
+  }
+
+  function renderCard() {
+    const item = reasons[state.card] || { title: "", text: "" };
+    cardTitle.textContent = String(item.title || "");
+    cardText.textContent = String(item.text || "");
+    const arts = artBank.querySelectorAll("svg");
+    const art = arts.length ? arts[state.card % arts.length] : null;
+    cardArt.replaceChildren(art ? art.cloneNode(true) : document.createTextNode(""));
+    cardCount.textContent = `${state.card + 1} of ${reasons.length}`;
+    backBtn.disabled = state.card <= 0;
+    nextBtn.textContent = state.card >= reasons.length - 1 ? "I'm convinced" : "Next";
+  }
+
+  function renderGay() {
+    gayNote.textContent = state.gay
+      ? `${GAY_NOTES[(state.gay - 1) % GAY_NOTES.length]} Count so far: ${state.gay}`
+      : "Press when it gets too cheesy.";
+  }
+
+  function animateCard() {
+    card.classList.remove("is-dealt");
+    void card.offsetWidth;
+    card.classList.add("is-dealt");
+  }
+
+  function stepCard(delta) {
+    const target = Math.min(Math.max(state.card + delta, 0), reasons.length - 1);
+    if (target === state.card) return;
+    state.card = target;
+    renderCard();
+    animateCard();
+  }
+
+  function renderEscapes() {
+    if (state.escapes <= 0) {
+      escapesEl.textContent = "The No button has not escaped yet.";
+      return;
+    }
+    escapesEl.textContent = `The No button has escaped ${state.escapes} ${state.escapes === 1 ? "time" : "times"}.`;
+  }
+
+  function rectOf(el) {
+    const base = play.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
+  }
+
+  function inflate(r, by) {
+    return { x: r.x - by, y: r.y - by, w: r.w + by * 2, h: r.h + by * 2 };
+  }
+
+  function overlaps(x, y, w, h, r) {
+    return x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y;
+  }
+
+  function blockers() {
+    const w = yesBtn.offsetWidth * yesScale;
+    const h = yesBtn.offsetHeight * yesScale;
+    const yes = {
+      x: yesBtn.offsetLeft + (yesBtn.offsetWidth - w) / 2,
+      y: yesBtn.offsetTop + (yesBtn.offsetHeight - h) / 2,
+      w,
+      h
+    };
+    return [inflate(rectOf(playTop), 14), inflate(yes, 10)];
+  }
+
+  function applyNo(x, y) {
+    noBtn.style.left = `${Math.round(x)}px`;
+    noBtn.style.top = `${Math.round(y)}px`;
+    noBtn.style.right = "auto";
+    noBtn.style.bottom = "auto";
+    lastNo = { x: Math.round(x), y: Math.round(y) };
+  }
+
+  function placeNo() {
+    if (state.accepted || play.hidden) return;
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+    const W = play.clientWidth;
+    const H = play.clientHeight;
+    const pad = 8;
+    if (!w || !h || W < w + pad * 2 || H < h + pad * 2) return;
+    const maxX = W - w - pad;
+    const maxY = H - h - pad;
+    const avoid = blockers();
+    let pick = null;
+    let fallbackSpot = null;
+    for (let i = 0; i < 400; i += 1) {
+      const x = pad + Math.random() * (maxX - pad);
+      const y = pad + Math.random() * (maxY - pad);
+      if (avoid.some((r) => overlaps(x, y, w, h, r))) continue;
+      const dist = lastNo
+        ? Math.hypot(x - lastNo.x, y - lastNo.y)
+        : Infinity;
+      if (!fallbackSpot || dist > fallbackSpot.dist) fallbackSpot = { x, y, dist };
+      if (dist >= 90) {
+        pick = { x, y };
+        break;
+      }
+    }
+    const spot = pick || fallbackSpot || { x: Math.max(pad, (W - w) / 2), y: maxY };
+    applyNo(spot.x, spot.y);
+  }
+
+  function settleNo() {
+    if (state.accepted || play.hidden) return;
+    if (!lastNo) {
+      placeNo();
+      return;
+    }
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+    const pad = 8;
+    const W = play.clientWidth;
+    const H = play.clientHeight;
+    if (!W || !H) return;
+    const x = Math.min(Math.max(pad, lastNo.x), Math.max(pad, W - w - pad));
+    const y = Math.min(Math.max(pad, lastNo.y), Math.max(pad, H - h - pad));
+    applyNo(x, y);
+    if (blockers().some((r) => overlaps(x, y, w, h, r))) placeNo();
+  }
+
+  function drawYesScale() {
+    if (state.accepted || play.hidden) return;
+    const want = Math.min(1.6, 1 + state.escapes * 0.08);
+    const room = play.clientWidth - 24;
+    const fit = room > 0 ? room / Math.max(1, yesBtn.offsetWidth) : 1;
+    const scale = Math.min(want, Math.max(1, fit));
+    yesScale = scale;
+    yesBtn.style.transform = `scale(${scale.toFixed(3)})`;
+  }
+
+  function syncAccepted() {
+    const on = state.accepted;
+    yaySection.hidden = !on;
+    play.hidden = on;
+    answeredEl.hidden = !on;
+    escapesEl.hidden = on;
+    yesBtn.disabled = on;
+  }
+
+  function accept() {
+    if (state.accepted) return;
+    state.accepted = true;
+    syncAccepted();
+    startConfetti();
+    goTo(yaySection, yayTitle);
+  }
+
+  function replyText() {
+    return "Yes! I'll go on a date with you. (That's so gay.)";
+  }
+
+  function showFallback(text) {
+    fallback.hidden = false;
+    fallbackNote.textContent = "Copying is blocked here. Select this message and copy it yourself:";
+    copyText.value = text;
+    copyText.focus();
+    copyText.select();
+  }
+
+  async function copyReply() {
+    const text = replyText();
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(text);
+      fallback.hidden = true;
+      copyBtn.textContent = "Copied";
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyBtn.textContent = "Copy my reply";
+      }, 2400);
+    } catch (err) {
+      showFallback(text);
+    }
+  }
+
+  function sizeConfetti() {
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    confetti.width = Math.floor(window.innerWidth * dpr);
+    confetti.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function clearConfetti() {
+    window.cancelAnimationFrame(confettiFrame);
+    confettiFrame = 0;
+    pieces = [];
+    if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    confetti.hidden = true;
+  }
+
+  function startConfetti() {
+    if (!ctx || reducedQuery.matches) return;
+    sizeConfetti();
+    confetti.hidden = false;
+    const colors = ["#e5383b", "#ffd9d6", "#fffaf5", "#ffc93c"];
+    pieces = Array.from({ length: 80 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: -30 - Math.random() * window.innerHeight * 0.6,
+      w: 6 + Math.random() * 8,
+      h: 10 + Math.random() * 12,
+      vx: (Math.random() - 0.5) * 70,
+      vy: 90 + Math.random() * 160,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 7,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    const started = performance.now();
+    let last = started;
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      pieces.forEach((p) => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 40 * dt;
+        p.rot += p.vr * dt;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (now - started < 3800) {
+        confettiFrame = window.requestAnimationFrame(tick);
+      } else {
+        clearConfetti();
+      }
+    };
+    window.cancelAnimationFrame(confettiFrame);
+    confettiFrame = window.requestAnimationFrame(tick);
+  }
+
+  function onResize() {
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(() => {
+      if (confettiFrame) sizeConfetti();
+      drawYesScale();
+      settleNo();
+    });
+  }
+
+  function applySaved(saved) {
+    let data = saved;
+    if (typeof data === "string") {
+      try {
+        data = JSON.parse(data);
+      } catch (err) {
+        return;
+      }
+    }
+    if (!data || typeof data !== "object") return;
+    if (Number.isInteger(data.card)) {
+      state.card = Math.min(Math.max(data.card, 0), reasons.length - 1);
+    }
+    if (Number.isInteger(data.escapes) && data.escapes >= 0) state.escapes = data.escapes;
+    state.accepted = data.accepted === true;
+    if (Number.isInteger(data.gay) && data.gay >= 0) state.gay = data.gay;
+  }
+
+  function start(saved) {
+    applySaved(saved);
+    syncNames();
+    noBtn.textContent = NO_LABELS[state.escapes % NO_LABELS.length];
+    renderCard();
+    renderEscapes();
+    renderGay();
+    drawYesScale();
+    syncAccepted();
+    window.requestAnimationFrame(() => {
+      if (!state.accepted) placeNo();
+    });
+  }
+
+  heroCta.addEventListener("click", () => goTo(reasonsSection, reasonsTitle));
+  backBtn.addEventListener("click", () => stepCard(-1));
+  nextBtn.addEventListener("click", () => {
+    if (state.card >= reasons.length - 1) {
+      goTo(askSection, askTitle);
+      return;
+    }
+    stepCard(1);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = e.target instanceof Element ? e.target.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") {
+      stepCard(1);
+      e.preventDefault();
+    } else if (e.key === "ArrowLeft") {
+      stepCard(-1);
+      e.preventDefault();
+    }
+  });
+
+  document.querySelectorAll(".critter").forEach((critter) => {
+    let shyTimer = 0;
+    const react = () => {
+      critter.classList.remove("is-hopping");
+      void critter.getBoundingClientRect();
+      critter.classList.add("is-hopping");
+      critter.classList.add("is-shy");
+      window.clearTimeout(shyTimer);
+      shyTimer = window.setTimeout(() => critter.classList.remove("is-shy"), 1700);
+      critter.addEventListener("animationend", () => critter.classList.remove("is-hopping"), { once: true });
+    };
+    critter.addEventListener("click", react);
+    critter.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        react();
+      }
+    });
+  });
+
+  noBtn.addEventListener("click", () => {
+    if (state.accepted) return;
+    state.escapes += 1;
+    noBtn.textContent = NO_LABELS[state.escapes % NO_LABELS.length];
+    renderEscapes();
+    drawYesScale();
+    placeNo();
+    noBtn.focus({ preventScroll: true });
+  });
+
+  yesBtn.addEventListener("click", accept);
+
+  gayBtn.addEventListener("click", () => {
+    state.gay += 1;
+    renderGay();
+  });
+
+  copyBtn.addEventListener("click", copyReply);
+
+  restartBtn.addEventListener("click", () => {
+    state.card = 0;
+    state.escapes = 0;
+    state.accepted = false;
+    state.gay = 0;
+    lastNo = null;
+    copyBtn.textContent = "Copy my reply";
+    fallback.hidden = true;
+    copyText.value = "";
+    noBtn.textContent = NO_LABELS[0];
+    clearConfetti();
+    renderCard();
+    renderEscapes();
+    renderGay();
+    syncAccepted();
+    drawYesScale();
+    window.requestAnimationFrame(() => placeNo());
+    heroTitle.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: motionBehavior() });
+  });
+
+  window.addEventListener("resize", onResize);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(onResize).observe(play);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      drawYesScale();
+      settleNo();
+    });
+  }
+
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+  else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
